@@ -1,0 +1,40 @@
+
+spring:
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: root
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        default_schema: dgtl
+  output:
+    ansi:
+      enabled: ALWAYS
+  banner:
+    location: classpath:banner.txt
+    charset: UTF-8
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+
+# R2 Bucket
+cloudflare:
+  r2:
+    token-value: l3YBtNuMaBLg0zpyLcupGwlbdn5kfk-autQb8GvZ
+    access-key: c228b58733f7d7abfe16ecbe521e916c
+    secret-key: 907e63857baca69f64e4fcc9e206dc8671afc0b6f852bb07a8b648529f3d5dd7
+    account-id: 2988e4748afcc0ef5b9aa34646d283c6
+    bucket-name: upload-image
+    end-point: https://2988e4748afcc0ef5b9aa34646d283c6.r2.cloudflarestorage.com
+    public-url: https://pub-49adbcd010314219a1360ee5503e3a4c.r2.dev
+

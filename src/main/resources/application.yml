@@ -1,0 +1,26 @@
+# -----------------------------------------
+spring:
+  profiles:
+    active: local
+  application:
+    name: upload-image
+
+# -----------------------------------------
+server:
+  port: ${PORT:8889}
+
+
+# -----------------------------------------
+management:
+  tracing:
+    enabled: true
+    sampling:
+      probability: 0.0   # disables span reporting without tearing tracing out
+
+  endpoints:
+    health:
+      exposure:
+        include: refresh, bus-refresh, health
+  endpoint:
+    health:
+      show-details: always
